@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2ecc71;
+            --text-color: #333;
+            --bg-color: #f9f9f9;
+            --card-bg: #fff;
+            --nav-bg: rgba(255, 255, 255, 0.9);
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --text-light: #777;
+            --border-color: #eee;
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #3498db;
+            --secondary-color: #2ecc71;
+            --text-color: #f0f0f0;
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --nav-bg: rgba(30, 30, 30, 0.9);
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            --text-light: #aaa;
+            --border-color: #333;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: var(--nav-bg);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+        }
+
+        /* .logo {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        } */
+.logo {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.logo-first {
+    color: #3498db; /* Blue color for first letter */
+}
+
+.logo-rest {
+    color: var(--text-color); /* Will change with theme */
+}
+
+/* If you want to specifically control the rest in dark/light mode */
+[data-theme="dark"] .logo-rest {
+    color: #ffffff; /* White in dark mode */
+}
+
+[data-theme="light"] .logo-rest {
+    color: #000000; /* Black in light mode */
+}
+nav {
+    padding: 2rem 0; /* Increased from 1.5rem */
+    min-height: 60px; /* Set minimum height */
+}
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin-left: 2rem;
+            transition: transform 0.3s;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(20deg);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        .hamburger .line {
+            width: 25px;
+            height: 2px;
+            background-color: var(--text-color);
+            margin: 5px;
+            transition: all 0.3s;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 6rem 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+        }
+
+        /* Home Section */
+        .home-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .home-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .home-content {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .home-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+h1 {
+    line-height: 1.2;
+    margin: 0;
+    padding: 0;
+}
+        .home-content .name {
+            color: var(--primary-color);
+        }
+
+        .home-content h2 {
+            font-size: 1rem;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+        }
+
+        .home-content p {
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .social-links {
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            display: inline-block;
+            margin-right: 1rem;
+            color: var(--text-color);
+            font-size: 1.5rem;
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+        }
+
+        .btn.secondary {
+            background: transparent;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            box-shadow: none;
+            margin-left: 1rem;
+        }
+
+        .btn.secondary:hover {
+            background: rgba(52, 152, 219, 0.1);
+        }
+
+        /* 3D Cube Styles */
+        .cube-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            perspective: 1000px;
+            margin-left: 2rem;
+        }
+
+        .cube {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotate 15s infinite linear;
+        }
+
+        .face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0.9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.8), rgba(46, 204, 113, 0.8));
+        }
+.face i {
+    font-size: 2.5rem; /* Adjust icon size (default 3rem) */
+    color: white;
+    margin-bottom: 0.8rem;
+    text-shadow: 0 0 10px rgba(0,0,0,0.5);
+    transform: translateZ(30px);
+    /* Add smooth transition */
+    transition: all 0.3s ease;
+}
+
+.face span {
+    font-size: 1.2rem; /* Adjust text size */
+    font-weight: 700; /* Makes text bold (600=semibold, 700=bold) */
+    color: white;
+    text-shadow: 0 0 5px rgba(0,0,0,0.5);
+    transform: translateZ(30px);
+    /* Optional: text transform */
+    text-transform: uppercase; /* or capitalize */
+    letter-spacing: 1px;
+}
+
+/* Hover effects */
+.face:hover i {
+    transform: translateZ(30px) scale(1.1);
+}
+
+.face:hover span {
+    text-shadow: 0 0 10px rgba(0,0,0,0.8);
+}
+        .front {
+            transform: translateZ(150px);
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.8), rgba(46, 204, 113, 0.8));
+        }
+
+        .back {
+            transform: translateZ(-150px) rotateY(180deg);
+            background: linear-gradient(135deg, rgba(46, 204, 113, 0.8), rgba(52, 152, 219, 0.8));
+        }
+
+        .right {
+            transform: rotateY(90deg) translateZ(150px);
+            background: linear-gradient(135deg, rgba(155, 89, 182, 0.8), rgba(52, 152, 219, 0.8));
+        }
+
+        .left {
+            transform: rotateY(-90deg) translateZ(150px);
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.8), rgba(155, 89, 182, 0.8));
+        }
+
+        .top {
+            transform: rotateX(90deg) translateZ(150px);
+            background: linear-gradient(135deg, rgba(241, 196, 15, 0.8), rgba(231, 76, 60, 0.8));
+        }
+
+        .bottom {
+            transform: rotateX(-90deg) translateZ(150px);
+            background: linear-gradient(135deg, rgba(231, 76, 60, 0.8), rgba(241, 196, 15, 0.8));
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotateX(0) rotateY(0) rotateZ(0);
+            }
+            to {
+                transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg);
+            }
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .about-container {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .about-container:hover {
+            transform: translateY(-5px);
+        }
+
+        .container-header {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .container-header i {
+            font-size: 1.5rem;
+        }
+
+        .container-header h3 {
+            margin: 0;
+            font-size: 1.3rem;
+        }
+
+        .container-body {
+            padding: 1.5rem;
+        }
+
+        /* Career Summary Styles */
+        .career-summary p {
+            line-height: 1.7;
+            color: var(--text-light);
+        }
+
+        /* Education Styles */
+        .education-item {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .education-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .education-item h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .education-item p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Skills Styles */
+        .skills-categories {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .skills-category h4 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .skills-category h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+            gap: 0.8rem;
+        }
+
+        .skill {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: var(--bg-color);
+            padding: 0.7rem;
+            border-radius: 8px;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .skill:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .skill i {
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+            color: var(--primary-color);
+        }
+
+        .skill span {
+            font-size: 0.8rem;
+            /* font-weight: 500; */
+        }
+
+/* Skills Styles */
+.skill i.fa-chart-line { color: #4CAF50; } /* Green for Data Analysis */
+.skill i.fa-database { color: #2196F3; } /* Blue for SQL */
+.skill i.fa-python { color: #FFD43B; } /* Yellow for Python */
+.skill i.fa-table { color: #4CAF50; } /* Green for Excel */
+.skill i.fa-chart-bar { color: #9C27B0; } /* Purple for Power BI */
+.skill i.fa-chart-pie { color: #FF5722; } /* Deep Orange for Tableau */
+.skill i.fa-server { color: #607D8B; } /* Blue Grey for MDM */
+.skill i.fa-check-circle { color: #4CAF50; } /* Green for Data Validation */
+.skill i.fa-html5 { color: #E44D26; } /* Orange for HTML */
+.skill i.fa-css3-alt { color: #2965F1; } /* Blue for CSS */
+.skill i.fa-js { color: #F7DF1E; } /* Yellow for JavaScript */
+
+/* Keep the hover effect */
+.skill:hover i {
+    transform: scale(1.1);
+    transition: transform 0.3s ease;
+}
+
+
+
+        /* Experience Section */
+        .experience-item {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .experience-header h3 {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+        }
+
+        .experience-header .date {
+            background-color: rgba(52, 152, 219, 0.1);
+            color: var(--primary-color);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .experience-item h4 {
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+
+        .experience-details {
+            list-style-position: inside;
+        }
+
+        .experience-details li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+           
+        }
+
+        .project-info {
+            padding: 1.5rem;
+        }
+
+        .project-info h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .project-info p {
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+        }
+
+        .project-links {
+            display: flex;
+        }
+
+        /* Certifications Section */
+        .certifications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .certification-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .certification-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .certification-image img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .certification-info {
+            padding: 1.5rem;
+        }
+
+        .certification-info h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .certification-info p {
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+        }
+
+        /* Contact Section */
+        .contact-content {
+            display: flex;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .contact-info p {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-info i {
+            margin-right: 1rem;
+            color: var(--primary-color);
+            width: 20px;
+            text-align: center;
+        }
+
+        .contact-form {
+            flex: 2;
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            background-color: var(--card-bg);
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .home-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .cube-container {
+                margin: 3rem auto 0;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-content {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background-color: var(--nav-bg);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                transition: left 0.3s;
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                margin: 1.5rem 0;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .hamburger.active .line:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+            
+            .hamburger.active .line:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .hamburger.active .line:nth-child(3) {
+                transform: rotate(-45deg) translate(5px, -5px);
+            }
+            
+            .home-content h1 {
+                font-size: 2.5rem;
+               
+            }
+            
+            
+            .cube-container {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .face {
+                transform-origin: center;
+            }
+            
+            .front {
+                transform: translateZ(125px);
+            }
+            
+            .back {
+                transform: translateZ(-125px) rotateY(180deg);
+            }
+            
+            .right {
+                transform: rotateY(90deg) translateZ(125px);
+            }
+            
+            .left {
+                transform: rotateY(-90deg) translateZ(125px);
+            }
+            
+            .top {
+                transform: rotateX(90deg) translateZ(125px);
+            }
+            
+            .bottom {
+                transform: rotateX(-90deg) translateZ(125px);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .section {
+                padding: 4rem 0;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .projects-grid,
+            .certifications-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .project-links {
+                flex-direction: column;
+            }
+            
+            .btn.secondary {
+                margin-left: 0;
+                margin-top: 1rem;
+            }
+            
+            .cube-container {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .front {
+                transform: translateZ(100px);
+            }
+            
+            .back {
+                transform: translateZ(-100px) rotateY(180deg);
+            }
+            
+            .right {
+                transform: rotateY(90deg) translateZ(100px);
+            }
+            
+            .left {
+                transform: rotateY(-90deg) translateZ(100px);
+            }
+            
+            .top {
+                transform: rotateX(90deg) translateZ(100px);
+            }
+            
+            .bottom {
+                transform: rotateX(-90deg) translateZ(100px);
+            }
+        }
+
+        .timeline {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        
+        .timeline-text {
+            display: inline-block;
+            padding: 5px 10px;
+            background-color: #3498db;
+            color: white;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        .timeline-text:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .timeline-hover {
+            visibility: hidden;
+            width: 150px;
+            background-color: #2c3e50;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 10px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 80%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            font-size: 0.9rem;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+        }
+        
+        .timeline-hover::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: #2c3e50 transparent transparent transparent;
+        }
+        
+        .timeline:hover .timeline-hover {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .hii{
+            margin: 10px;
+            margin-left: auto;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+           <div class="logo">
+  <span class="logo-first">S</span><span class="logo-rest">urbhi</span>
+</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#certifications">Certifications</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button id="theme-toggle" class="theme-toggle">
+                <i class="fas fa-moon"></i>
+            </button>
+            <div class="hamburger">
+                <div class="line"></div>
+                <div class="line"></div>
+                <div class="line"></div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="section home-section">
+            <div class="container home-container">
+                <div class="home-content">
+                    <h1>Innovative &  <span class="name">Results-Driven</span> Data Analyst</h1>
+                    <h2>Transforming raw data into actionable insights using advanced analytics and visualization tools. Passionate about uncovering patterns, driving business decisions, and telling compelling data stories.</h2>
+                    <!-- <p>Transforming data into actionable insights with powerful visualizations and efficient systems.</p> -->
+                    <div class="social-links">
+                        <a href="https://github.com/surbhi-goria"><i class="fab fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/surbhi-goria"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                    <a href="#contact" class="btn">Get In Touch</a>
+                    
+                
+                </div>
+                <div class="cube-container">
+  <div class="cube">
+    <!-- Front face - Python -->
+    <div class="face front">
+      <i class="fab fa-python"></i>
+      <span>Python</span>
+    </div>
+    
+    <!-- Back face - SQL -->
+    <div class="face back">
+      <i class="fas fa-database"></i>
+      <span>SQL</span>
+    </div>
+    
+    <!-- Right face - Excel -->
+    <div class="face right">
+      <i class="fas fa-file-excel"></i>
+      <span>Excel</span>
+    </div>
+    
+    <!-- Left face - Power BI -->
+    <div class="face left">
+      <i class="fas fa-chart-bar"></i>
+      <span>Power BI</span>
+    </div>
+    
+    <!-- Top face - Data Analyst -->
+    <div class="face top">
+      <i class="fas fa-chart-line"></i>
+      <span>Data Analyst</span>
+    </div>
+    
+    <!-- Bottom face - MDM -->
+    <div class="face bottom">
+      <i class="fas fa-server"></i>
+      <span>MDM</span>
+    </div>
+    
+    <!-- Centered icon -->
+    <!-- <div class="center-icon">
+      <i class="fas fa-star"></i> >
+    </div> -->
+  </div>
+</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section about-section">
+            <div class="container">
+                <h2 class="section-title">About Me</h2>
+                <div class="about-content">
+                    <!-- Career Summary Container -->
+                    <div class="about-container career-summary">
+                        <div class="container-header">
+                            <i class="fas fa-briefcase"></i>
+                            <h3>Career Summary</h3>
+                        </div>
+                        <div class="container-body">
+                            <p>Analytical and detail-focused Data Analyst with practical experience in handling, validating, and refining large datasets within MDM environments. Skilled at deriving insights, creating impactful dashboards, and enabling data-informed decisions. Collaborative team player committed to data accuracy and business value.
+
+</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Education Container -->
+                    <div class="about-container education">
+                        <div class="container-header">
+                            <i class="fas fa-graduation-cap"></i>
+                            <h3>Education</h3>
+                        </div>
+                        <div class="container-body">
+                            <div class="education-item">
+                               <h4>Bachelor's Degree</h4>
+                                <p1>Sant Gadge Baba Amravati University </p1>
+                                <p>Specialized in Computer Science and Engineering.</p>
+                                 <div class="timeline">
+            <span class="timeline-text">2020-2024</span>
+            <span class="timeline-hover">Completed 4-year degree program</span>
+            <div class="hii"> <p> Cgpa : 8.89 </p> </div>
+        </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                    
+                    <!-- Skills Container -->
+                    <div class="about-container skills">
+                        <div class="container-header">
+                            <i class="fas fa-code"></i>
+                            <h3>Skills</h3>
+                        </div>
+                        <div class="container-body">
+                            <div class="skills-categories">
+                                <!-- Data Analysis Skills -->
+                                <div class="skills-category">
+                                    <!-- <h4>Data Analysis</h4> -->
+                                    <div class="skills-grid">
+                                        <div class="skill">
+                                            <i class="fas fa-chart-line"></i>
+                                            <span>Data Analysis</span>
+                                        </div>
+                                        <div class="skill">
+                                            <i class="fas fa-database"></i>
+                                            <span>SQL</span>
+                                        </div>
+                                        <div class="skill">
+                                            <i class="fab fa-python"></i>
+                                            <span>Python</span>
+                                        </div>
+                                        <div class="skill">
+                                            <i class="fas fa-table"></i>
+                                            <span>Excel</span>
+                                        </div>
+                                      <div class="skill">
+                                            <i class="fas fa-chart-bar"></i>
+                                            <span>Power BI</span>
+                                        </div>
+                                        <div class="skill">
+                                            <i class="fas fa-server"></i>
+                                            <span>MDM</span>
+                                        </div>
+                                        <div class="skill">
+                                            <i class="fas fa-filter"></i>
+                                            <span>Data validation</span>
+                                        </div>
+                                        <div class="skill">
+                                            <i class="fas fa-sync-alt"></i>
+                                           <span>Asset Lifecycle</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Data Visualization Skills -->
+                                <!-- <div class="skills-category"> -->
+                                    <!-- <h4>Data Visualization</h4> -->
+                                    <!-- <div class="skills-grid">
+                                        <div class="skill">
+                                            <i class="fas fa-chart-bar"></i>
+                                            <span>Power BI</span>
+                                        </div>
+                                        <div class="skill">
+                                            <i class="fas fa-server"></i>
+                                            <span>MDM</span> -->
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Data Management Skills -->
+                                <!-- <div class="skills-category"> -->
+                                    <!-- <h4>Data Management</h4> -->
+                                    <!-- <div class="skills-grid"> -->
+                                        <!-- <div class="skill">
+                                            <i class="fas fa-server"></i>
+                                            <span>MDM</span>
+                                        </div>
+                                        <div class="skill">
+                                            <i class="fas fa-check-circle"></i>
+                                            <span>Data Validation</span> -->
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Web Development Skills -->
+                                <!-- <div class="skills-category">
+                                    <h4>Web Development</h4>
+                                    <div class="skills-grid">
+                                        <div class="skill">
+                                            <i class="fab fa-html5"></i>
+                                            <span>HTML</span>
+                                        </div>
+                                        <div class="skill">
+                                            <i class="fab fa-css3-alt"></i>
+                                            <span>CSS</span>
+                                        </div>
+                                        <div class="skill">
+                                            <i class="fab fa-js"></i>
+                                            <span>JavaScript</span> -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="section experience-section">
+            <div class="container">
+                <h2 class="section-title">Experience</h2>
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <h3>Data Engineer Trainee</h3>
+                        <span class="date">July 2024 - April 2025</span>
+                    </div>
+                    <h4>ApexaiQ</h4>
+                    <ul class="experience-details">
+                        <li>Performed end-to-end data validation, cleaning, and analysis for a major US banking client (Fidelity Bank)</li>
+                        <li>Managed master data and ensured data quality across systems.</li>
+                        <li>Collaborated with stakeholders to define business requirements.</li>
+                        <li>Automated data hygiene checks for 50+ enterprise clients (e.g., Kyndryl, ATOS) using Excel and CLI tool, improving compliance by 80%. </li>
+                        <li>Researched EOL (End-of-life) statuses for 5K+ devices/software/OS, reducing security risks by 70% through proactive upgrades.</li>
+
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="section projects-section">
+            <div class="container">
+                <h2 class="section-title">Projects</h2>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="Portfolio_Screenshot.png" alt="Project 1">
+                        </div>
+                        <div class="project-info">
+                            <h3>Personal Portfolio Website</h3>
+                            <p>Developed a responsive personal website with a modern, mobile-friendly layout.</p>
+                            <div class="project-links">
+                                <a href="#" class="btn">View Project</a>
+                                <a href="https://github.com/surbhi-goria/Personal-portfolio" class="btn secondary">Code</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="sql_project.png" alt="Project 2">
+                        </div>
+                        <div class="project-info">
+                            <h3>Student Performance Analysis</h3>
+                            <p>Analyzed student demographics and scores to uncover performance patterns by gender, parental education, and test preparation.</p>
+                            <div class="project-links">
+                                <a href="#" class="btn">View Project</a>
+                                <a href="#" class="btn secondary">In Progess</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+
+                
+        </section>
+
+        <!-- Certifications Section -->
+        <section id="certifications" class="section certifications-section">
+            <div class="container">
+                <h2 class="section-title">Certifications</h2>
+                <div class="certifications-grid">
+                    <div class="certification-card">
+                        <div class="certification-image">
+                            <img src="SQL-Online-Course.png" alt="Certification 1">
+                        </div>
+                        <div class="certification-info">
+                            <h3>SQL</h3>
+                            <p>Issued by: Skill Course</p>
+                            <p>Date: July 2025</p>
+                            <a href="SQL_certificate.pdf" class="btn">View Certificate</a>
+                        </div>
+                    </div>
+                    
+                    <div class="certification-card">
+                        <div class="certification-image">
+                            <img src="DS.webp" alt="Certification 2">
+                        </div>
+                        <div class="certification-info">
+                            <h3>Data Analysis and Visualization using Excel</h3>
+                            <p>Issued by: Crio.Do </p>
+                            <p>Date: May 2025</p>
+                            <a href="certificate.jpg" class="btn">View Certificate</a>
+                        </div>
+                    </div>
+
+                    <div class="certification-card">
+                        <div class="certification-image">
+                            <img src="Cloud_Certi.webp" alt="Certification 2">
+                        </div>
+                        <div class="certification-info">
+                            <h3>Introduction to Cloud Computing</h3>
+                            <p>Issued by: AWS </p>
+                            <p>Date: April 2025</p>
+                            <a href="https://www.credly.com/badges/fb22b4f8-7e1b-4a27-ae05-d14a67a1df88" class="btn">View Certificate</a>
+                        </div>
+                    </div>
+
+                    <div class="certification-card">
+                        <div class="certification-image">
+                            <img src="job_Simulation.png" alt="Certification 2">
+                        </div>
+                        <div class="certification-info">
+                            <h3>Accenture North America - Data Analytics and Visualization Job Simulation</h3>
+                            <p>Issued by: Forage </p>
+                            <p>Date: March 2025</p>
+                            <a href="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/T6kdcdKSTfg2aotxT/hzmoNKtzvAzXsEqx8_T6kdcdKSTfg2aotxT_D4hTgkKiDFzzZfBun_1740858923359_completion_certificate.pdf" class="btn">View Certificate</a>
+                        </div>
+                    </div>
+
+                    <div class="certification-card">
+                        <div class="certification-image">
+                            <img src="machine-learning-with-python.jpeg" alt="Certification 2">
+                        </div>
+                        <div class="certification-info">
+                            <h3>Machine learning with Python </h3>
+                            <p>Issued by: Coursera </p>
+                            <p>Date: January 2024</p>
+                            <a href="https://coursera.org/verify/W94D6U7JEKY6" class="btn">View Certificate</a>
+                        </div>
+                    </div>
+
+                    <div class="certification-card">
+                        <div class="certification-image">
+                            <img src="relational-database.jpeg" alt="Certification 2">
+                        </div>
+                        <div class="certification-info">
+                            <h3>Relational database systems </h3>
+                            <p>Issued by: Coursera </p>
+                            <p>Date: January 2024</p>
+                            <a href="https://www.coursera.org/account/accomplishments/verify/H4372K5HF92U" class="btn">View Certificate</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section contact-section">
+            <div class="container">
+                <h2 class="section-title">Get In Touch</h2>
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h3>Contact Information</h3>
+                        <p><i class="fas fa-envelope"></i> surbhigoria4@gmail.com</p>
+                        <p><i class="fas fa-phone"></i> +91 (70) 514-60140</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Pune, Maharashtra, India</p>
+                    </div>
+                    <form class="contact-form">
+                        <div class="form-group">
+                            <input type="text" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" placeholder="Subject">
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Your Message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+<!-- Button -->
+<button onclick="scrollToTop()" id="topBtn" title="Go to top">↑</button> 
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Surbhi. All rights reserved.</p>
+        </div>
+    </footer>
+<style>
+#topBtn {
+  position: fixed;
+  bottom: 40px;
+  right: 30px;
+  z-index: 99;
+  font-size: 18px;
+  border: none;
+  background-color: #555;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: none;
+}
+#topBtn:hover {
+  background-color: #333;
+}
+</style>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Theme Toggle
+            const themeToggle = document.getElementById('theme-toggle');
+            const themeIcon = themeToggle.querySelector('i');
+            const html = document.documentElement;
+            
+            // Check for saved theme preference or use preferred color scheme
+            const savedTheme = localStorage.getItem('theme') || 
+                            (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            html.setAttribute('data-theme', savedTheme);
+            updateThemeIcon(savedTheme);
+            
+            themeToggle.addEventListener('click', () => {
+                const currentTheme = html.getAttribute('data-theme');
+                const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+                html.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+                updateThemeIcon(newTheme);
+            });
+            
+            function updateThemeIcon(theme) {
+                if (theme === 'dark') {
+                    themeIcon.classList.remove('fa-moon');
+                    themeIcon.classList.add('fa-sun');
+                } else {
+                    themeIcon.classList.remove('fa-sun');
+                    themeIcon.classList.add('fa-moon');
+                }
+            }
+            
+            // Mobile Navigation
+            const hamburger = document.querySelector('.hamburger');
+            const navLinks = document.querySelector('.nav-links');
+            
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navLinks.classList.toggle('active');
+            });
+            
+            // Close mobile menu when clicking a link
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburger.classList.remove('active');
+                    navLinks.classList.remove('active');
+                });
+            });
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Animate sections when scrolling
+            const animateOnScroll = () => {
+                const sections = document.querySelectorAll('.section');
+                
+                sections.forEach(section => {
+                    const sectionTop = section.getBoundingClientRect().top;
+                    const windowHeight = window.innerHeight;
+                    
+                    if (sectionTop < windowHeight - 100) {
+                        section.style.opacity = '1';
+                        section.style.transform = 'translateY(0)';
+                    }
+                });
+            };
+            
+            // Set initial styles for animation
+            document.querySelectorAll('.section').forEach(section => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(20px)';
+                section.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            });
+            
+            // Trigger animation on load and scroll
+            window.addEventListener('load', animateOnScroll);
+            window.addEventListener('scroll', animateOnScroll);
+            
+            // 3D Cube Responsiveness
+            function adjustCubeSize() {
+                const cubeContainer = document.querySelector('.cube-container');
+                if (!cubeContainer) return;
+                
+                const windowWidth = window.innerWidth;
+                let cubeSize;
+                
+                if (windowWidth >= 992) {
+                    cubeSize = 300;
+                } else if (windowWidth >= 768) {
+                    cubeSize = 250;
+                } else {
+                    cubeSize = 200;
+                }
+                
+                cubeContainer.style.width = `${cubeSize}px`;
+                cubeContainer.style.height = `${cubeSize}px`;
+                
+                const translateZ = cubeSize / 2;
+                document.querySelector('.front').style.transform = `translateZ(${translateZ}px)`;
+                document.querySelector('.back').style.transform = `translateZ(-${translateZ}px) rotateY(180deg)`;
+                document.querySelector('.right').style.transform = `rotateY(90deg) translateZ(${translateZ}px)`;
+                document.querySelector('.left').style.transform = `rotateY(-90deg) translateZ(${translateZ}px)`;
+                document.querySelector('.top').style.transform = `rotateX(90deg) translateZ(${translateZ}px)`;
+                document.querySelector('.bottom').style.transform = `rotateX(-90deg) translateZ(${translateZ}px)`;
+            }
+            
+            // Initialize and adjust on resize
+            adjustCubeSize();
+            window.addEventListener('resize', adjustCubeSize);
+        });
+
+
+        window.onscroll = function () {
+  const btn = document.getElementById("topBtn");
+  btn.style.display = (document.documentElement.scrollTop > 300) ? "block" : "none";
+};
+
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+    </script>
+</body>
+</html>
